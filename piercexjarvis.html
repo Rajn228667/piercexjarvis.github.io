@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIERCE X JARVIS | Архив технологий</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --neon-red: #ff003c;
+            --neon-blue: #00f3ff;
+            --neon-purple: #b300ff;
+            --dark-bg: #0a0a0a;
+            --darker-bg: #050505;
+            --text-color: #f0f0f0;
+            --accent-color: #ff003c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        .tron-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0a0a1a 0%, #000000 100%);
+        }
+        
+        .tron-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 200%;
+            background: 
+                linear-gradient(90deg, transparent 49%, rgba(255, 0, 60, 0.03) 50%, transparent 51%),
+                linear-gradient(transparent 49%, rgba(255, 0, 60, 0.03) 50%, transparent 51%);
+            background-size: 60px 60px;
+            animation: gridMove 40s linear infinite;
+            transform: rotateX(60deg);
+        }
+        
+        .tron-orb {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 0, 60, 0.1) 0%, transparent 70%);
+            filter: blur(20px);
+            animation: orbFloat 20s ease-in-out infinite;
+        }
+        
+        .tron-orb:nth-child(1) {
+            top: 10%;
+            left: 20%;
+            animation-delay: 0s;
+        }
+        
+        .tron-orb:nth-child(2) {
+            top: 60%;
+            left: 70%;
+            animation-delay: -7s;
+            background: radial-gradient(circle, rgba(0, 243, 255, 0.1) 0%, transparent 70%);
+        }
+        
+        .tron-orb:nth-child(3) {
+            top: 30%;
+            left: 80%;
+            animation-delay: -14s;
+        }
+        
+        .tron-orb:nth-child(4) {
+            top: 70%;
+            left: 10%;
+            animation-delay: -10s;
+            background: radial-gradient(circle, rgba(0, 243, 255, 0.1) 0%, transparent 70%);
+        }
+        
+        .tron-pulse {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, transparent 10%, rgba(255, 0, 60, 0.03) 20%, transparent 30%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+        
+        .data-stream {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        .stream-line {
+            position: absolute;
+            width: 2px;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, var(--neon-blue), transparent);
+            animation: streamFlow 8s linear infinite;
+            opacity: 0.7;
+        }
+        
+        @keyframes gridMove {
+            0% {
+                transform: rotateX(60deg) translateY(0) translateX(0);
+            }
+            100% {
+                transform: rotateX(60deg) translateY(-60px) translateX(-60px);
+            }
+        }
+        
+        @keyframes orbFloat {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-30px) scale(1.1);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.5;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.8;
+                transform: scale(1.05);
+            }
+        }
+        
+        @keyframes streamFlow {
+            0% {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 0, 60, 0.3);
+            position: relative;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--neon-red);
+            text-shadow: 0 0 10px var(--neon-red), 0 0 20px var(--neon-red);
+            animation: pulse 3s infinite alternate;
+            letter-spacing: 2px;
+        }
+        
+        .logo-subtitle {
+            font-size: 0.9rem;
+            color: #aaa;
+            margin-left: 10px;
+            letter-spacing: 1px;
+        }
+        
+        .header-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .auth-section {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .auth-btn, .music-btn, .voice-btn {
+            background: transparent;
+            border: 1px solid var(--neon-red);
+            color: var(--text-color);
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .auth-btn:hover, .music-btn:hover, .voice-btn:hover {
+            background: rgba(255, 0, 60, 0.1);
+            box-shadow: 0 0 10px rgba(255, 0, 60, 0.5);
+        }
+        
+        .music-btn.active, .voice-btn.active {
+            background: rgba(255, 0, 60, 0.2);
+            box-shadow: 0 0 15px rgba(255, 0, 60, 0.7);
+        }
+        
+        .voice-btn.listening {
+            background: rgba(0, 243, 255, 0.2);
+            border-color: var(--neon-blue);
+            animation: voicePulse 1s infinite;
+        }
+        
+        @keyframes voicePulse {
+            0%, 100% {
+                box-shadow: 0 0 5px var(--neon-blue);
+            }
+            50% {
+                box-shadow: 0 0 20px var(--neon-blue);
+            }
+        }
+        
+        .main-content {
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .main-title {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            letter-spacing: 3px;
+            background: linear-gradient(90deg, var(--neon-red), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .main-subtitle {
+            font-size: 1.2rem;
+            color: #aaa;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            background: rgba(20, 20, 20, 0.7);
+            border: 1px solid rgba(255, 0, 60, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            min-width: 200px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 0, 60, 0.2);
+            border-color: var(--neon-red);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            color: var(--neon-red);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: #aaa;
+        }
+        
+        .reactor-container {
+            margin: 60px auto;
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .reactor-btn {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--darker-bg) 30%, transparent 70%);
+            border: 2px solid var(--neon-red);
+            position: relative;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.5s ease;
+            box-shadow: 0 0 20px rgba(255, 0, 60, 0.3);
+            overflow: hidden;
+        }
+        
+        .reactor-btn:hover {
+            box-shadow: 0 0 40px rgba(255, 0, 60, 0.7);
+            transform: scale(1.05);
+        }
+        
+        .reactor-core {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--neon-red) 10%, transparent 70%);
+            animation: reactor-pulse 2s infinite alternate;
+            box-shadow: 0 0 30px var(--neon-red);
+        }
+        
+        @keyframes reactor-pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 20px var(--neon-red);
+            }
+            100% {
+                transform: scale(1.1);
+                box-shadow: 0 0 40px var(--neon-red), 0 0 60px var(--neon-red);
+            }
+        }
+        
+        .reactor-rings {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 0, 60, 0.5);
+            animation: rotate 20s linear infinite;
+        }
+        
+        .reactor-rings:nth-child(2) {
+            width: 80%;
+            height: 80%;
+            animation-duration: 15s;
+            animation-direction: reverse;
+        }
+        
+        .reactor-rings:nth-child(3) {
+            width: 60%;
+            height: 60%;
+            animation-duration: 10s;
+        }
+        
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .reactor-label {
+            position: absolute;
+            bottom: -40px;
+            color: var(--neon-red);
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px var(--neon-red);
+        }
+        
+        .ai-label {
+            margin-top: 50px;
+            font-size: 1.5rem;
+            color: var(--neon-red);
+            text-shadow: 0 0 10px var(--neon-red);
+            letter-spacing: 2px;
+        }
+        
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .tech-card {
+            background: rgba(20, 20, 20, 0.8);
+            border: 1px solid rgba(255, 0, 60, 0.2);
+            border-radius: 5px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .tech-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 0, 60, 0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .tech-card:hover::before {
+            left: 100%;
+        }
+        
+        .tech-card:hover {
+            border-color: var(--neon-red);
+            box-shadow: 0 0 15px rgba(255, 0, 60, 0.3);
+            transform: translateY(-5px);
+        }
+        
+        .tech-year {
+            color: var(--neon-red);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .tech-name {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+        
+        .tech-desc {
+            color: #aaa;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .tech-icon {
+            font-size: 2rem;
+            color: var(--neon-blue);
+            margin-bottom: 10px;
+        }
+        
+        /* Модальные окна */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: var(--darker-bg);
+            border: 1px solid var(--neon-red);
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            box-shadow: 0 0 30px rgba(255, 0, 60, 0.5);
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        
+        .modal-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--neon-red);
+            text-align: center;
+        }
+        
+        .login-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .login-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            background: rgba(30, 30, 30, 0.8);
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .login-btn:hover {
+            background: rgba(50, 50, 50, 0.8);
+            border-color: var(--neon-red);
+        }
+        
+        .google-btn {
+            border-color: #db4437;
+        }
+        
+        .google-btn:hover {
+            border-color: #db4437;
+            background: rgba(219, 68, 55, 0.1);
+        }
+        
+        .vk-btn {
+            border-color: #4a76a8;
+        }
+        
+        .vk-btn:hover {
+            border-color: #4a76a8;
+            background: rgba(74, 118, 168, 0.1);
+        }
+        
+        .fb-btn {
+            border-color: #4267B2;
+        }
+        
+        .fb-btn:hover {
+            border-color: #4267B2;
+            background: rgba(66, 103, 178, 0.1);
+        }
+        
+        /* AI Modal */
+        .ai-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .ai-content {
+            background: var(--darker-bg);
+            border: 1px solid var(--neon-red);
+            border-radius: 10px;
+            width: 90%;
+            max-width: 900px;
+            height: 80vh;
+            padding: 20px;
+            box-shadow: 0 0 30px rgba(255, 0, 60, 0.5);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .ai-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 0, 60, 0.3);
+        }
+        
+        .ai-title {
+            font-size: 1.5rem;
+            color: var(--neon-red);
+        }
+        
+        .ai-controls {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .ai-control-btn {
+            background: rgba(255, 0, 60, 0.2);
+            border: 1px solid var(--neon-red);
+            color: var(--text-color);
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .ai-control-btn:hover {
+            background: rgba(255, 0, 60, 0.4);
+        }
+        
+        .ai-chat {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 0, 60, 0.2);
+            border-radius: 5px;
+            background: rgba(10, 10, 10, 0.5);
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            max-width: 80%;
+        }
+        
+        .user-message {
+            background: rgba(255, 0, 60, 0.2);
+            margin-left: auto;
+            border: 1px solid rgba(255, 0, 60, 0.3);
+        }
+        
+        .ai-message {
+            background: rgba(30, 30, 30, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .ai-input-container {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .ai-input {
+            flex: 1;
+            padding: 12px;
+            background: rgba(20, 20, 20, 0.8);
+            border: 1px solid rgba(255, 0, 60, 0.3);
+            border-radius: 5px;
+            color: var(--text-color);
+        }
+        
+        .ai-send {
+            padding: 12px 20px;
+            background: var(--neon-red);
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .ai-send:hover {
+            background: #ff1a4d;
+            box-shadow: 0 0 10px rgba(255, 0, 60, 0.7);
+        }
+        
+        .ai-features {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .ai-feature-btn {
+            background: rgba(0, 243, 255, 0.1);
+            border: 1px solid var(--neon-blue);
+            color: var(--text-color);
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+        }
+        
+        .ai-feature-btn:hover {
+            background: rgba(0, 243, 255, 0.2);
+        }
+        
+        .voice-indicator {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid var(--neon-blue);
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+            z-index: 1002;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            animation: voicePulse 1s infinite;
+        }
+        
+        .voice-indicator.active {
+            display: flex;
+        }
+        
+        .voice-icon {
+            font-size: 2rem;
+            color: var(--neon-blue);
+            margin-bottom: 5px;
+        }
+        
+        .voice-text {
+            color: var(--neon-blue);
+            font-size: 0.8rem;
+        }
+        
+        /* Book Modal */
+        .book-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .book-content {
+            background: var(--darker-bg);
+            border: 1px solid var(--neon-red);
+            border-radius: 10px;
+            width: 90%;
+            max-width: 900px;
+            height: 80vh;
+            padding: 30px;
+            box-shadow: 0 0 30px rgba(255, 0, 60, 0.5);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .book-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 0, 60, 0.3);
+        }
+        
+        .book-title {
+            font-size: 2rem;
+            color: var(--neon-red);
+            text-align: center;
+            flex-grow: 1;
+        }
+        
+        .book-nav {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .book-nav-btn {
+            background: rgba(255, 0, 60, 0.2);
+            border: 1px solid var(--neon-red);
+            color: var(--text-color);
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .book-nav-btn:hover {
+            background: rgba(255, 0, 60, 0.4);
+        }
+        
+        .book-nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .book-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            border: 1px solid rgba(255, 0, 60, 0.2);
+            border-radius: 5px;
+            background: rgba(10, 10, 10, 0.5);
+        }
+        
+        .book-page {
+            display: none;
+        }
+        
+        .book-page.active {
+            display: block;
+        }
+        
+        .book-page h3 {
+            color: var(--neon-red);
+            margin: 20px 0 10px;
+            border-bottom: 1px solid rgba(255, 0, 60, 0.3);
+            padding-bottom: 5px;
+        }
+        
+        .book-page ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .book-page li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+        
+        .book-page p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .book-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 0, 60, 0.3);
+        }
+        
+        .book-pages {
+            color: #aaa;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: var(--neon-red);
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        footer {
+            margin-top: 60px;
+            padding: 30px 0;
+            border-top: 1px solid rgba(255, 0, 60, 0.3);
+            text-align: center;
+            color: #777;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+        
+        .contact-item i {
+            color: var(--neon-red);
+            font-size: 1.2rem;
+        }
+        
+        .featured-tech {
+            margin: 60px 0;
+            text-align: left;
+        }
+        
+        .featured-title {
+            font-size: 2rem;
+            color: var(--neon-red);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .tech-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline-item {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        
+        .timeline-year {
+            background: var(--neon-red);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            min-width: 80px;
+            text-align: center;
+        }
+        
+        .timeline-content {
+            flex: 1;
+            background: rgba(20, 20, 20, 0.7);
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 3px solid var(--neon-red);
+        }
+        
+        .timeline-content h4 {
+            color: var(--neon-blue);
+            margin-bottom: 10px;
+        }
+        
+        .tech-categories {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .category-btn {
+            background: rgba(20, 20, 20, 0.7);
+            border: 1px solid var(--neon-purple);
+            color: var(--text-color);
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .category-btn:hover {
+            background: rgba(179, 0, 255, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.5rem;
+            }
+            
+            .reactor-btn {
+                width: 140px;
+                height: 140px;
+            }
+            
+            .reactor-core {
+                width: 50px;
+                height: 50px;
+            }
+            
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .header-controls {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .stats-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .timeline-item {
+                flex-direction: column;
+            }
+            
+            .timeline-year {
+                align-self: flex-start;
+            }
+            
+            .ai-controls {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .tech-categories {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="tron-background">
+        <div class="tron-grid"></div>
+        <div class="tron-pulse"></div>
+        <div class="data-stream" id="dataStream"></div>
+        <div class="tron-orb"></div>
+        <div class="tron-orb"></div>
+        <div class="tron-orb"></div>
+        <div class="tron-orb"></div>
+    </div>
+    
+    <!-- Аудио элемент для музыки -->
+    <audio id="backgroundMusic" loop>
+        <source src="https://assets.codepen.io/1468070/Tron_Legacy_Soundtrack_-_The_Son_Of_Flynn.mp3" type="audio/mpeg">
+    </audio>
+    
+    <!-- Индикатор голосового ввода -->
+    <div class="voice-indicator" id="voiceIndicator">
+        <div class="voice-icon"><i class="fas fa-microphone"></i></div>
+        <div class="voice-text">Слушаю...</div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <div class="logo">PIERCE X JARVIS</div>
+                <div class="logo-subtitle">TECHNOLOGY ARCHIVE</div>
+            </div>
+            <div class="header-controls">
+                <button class="music-btn" id="musicBtn">
+                    <i class="fas fa-volume-mute"></i>
+                    <span>Музыка</span>
+                </button>
+                <button class="voice-btn" id="voiceBtn">
+                    <i class="fas fa-microphone"></i>
+                    <span>Голос</span>
+                </button>
+                <div class="auth-section">
+                    <button class="auth-btn" id="loginBtn">
+                        <i class="fas fa-user"></i>
+                        <span>Войти в систему</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+        
+        <main class="main-content">
+            <h1 class="main-title">АРХИВ ТЕХНОЛОГИЙ</h1>
+            <p class="main-subtitle">Собрание всех значимых технологических достижений за последние 90 лет. От первых станков с ЧПУ до современных нейросетей и квантовых компьютеров.</p>
+            
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-value">90+</div>
+                    <div class="stat-label">Лет истории</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">500+</div>
+                    <div class="stat-label">Технологий в архиве</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">25+</div>
+                    <div class="stat-label">Областей знаний</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">24/7</div>
+                    <div class="stat-label">Доступ к архиву</div>
+                </div>
+            </div>
+            
+            <div class="tech-categories">
+                <button class="category-btn" data-category="computing">
+                    <i class="fas fa-laptop-code"></i>
+                    <span>Вычислительная техника</span>
+                </button>
+                <button class="category-btn" data-category="networks">
+                    <i class="fas fa-network-wired"></i>
+                    <span>Сети и коммуникации</span>
+                </button>
+                <button class="category-btn" data-category="ai">
+                    <i class="fas fa-brain"></i>
+                    <span>Искусственный интеллект</span>
+                </button>
+                <button class="category-btn" data-category="energy">
+                    <i class="fas fa-bolt"></i>
+                    <span>Энергетика</span>
+                </button>
+            </div>
+            
+            <div class="reactor-container">
+                <div class="reactor-btn" id="reactorBtn">
+                    <div class="reactor-core"></div>
+                    <div class="reactor-rings"></div>
+                    <div class="reactor-rings"></div>
+                    <div class="reactor-rings"></div>
+                </div>
+                <div class="reactor-label">АКТИВИРОВАТЬ</div>
+                <div class="ai-label">AI АССИСТЕНТ</div>
+            </div>
+            
+            <div class="featured-tech">
+                <h2 class="featured-title">ВЕХИ ТЕХНОЛОГИЧЕСКОГО РАЗВИТИЯ</h2>
+                <div class="tech-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">1936</div>
+                        <div class="timeline-content">
+                            <h4>Первый программируемый компьютер</h4>
+                            <p>Конрад Цузе создает Z1 - первую механическую вычислительную машину с программным управлением.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1947</div>
+                        <div class="timeline-content">
+                            <h4>Изобретение транзистора</h4>
+                            <p>В Bell Labs создан первый работающий точечный транзистор, что положило начало микроэлектронике.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1969</div>
+                        <div class="timeline-content">
+                            <h4>Рождение интернета</h4>
+                            <p>Создана сеть ARPANET - предшественник современного интернета. Первое сообщение отправлено между UCLA и Стэнфордом.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1989</div>
+                        <div class="timeline-content">
+                            <h4>Всемирная паутина</h4>
+                            <p>Тим Бернерс-Ли предлагает концепцию World Wide Web, создавая основу для современного интернета.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <h2 style="color: var(--neon-blue); margin: 60px 0 30px; font-size: 2rem;">ТЕХНОЛОГИЧЕСКИЕ ЭПОХИ</h2>
+            <div class="tech-grid">
+                <div class="tech-card" data-year="1930-1940">
+                    <div class="tech-icon"><i class="fas fa-cogs"></i></div>
+                    <div class="tech-year">1930-1940</div>
+                    <div class="tech-name">Механические компьютеры</div>
+                    <div class="tech-desc">Первые программируемые устройства и теоретические основы вычислений.</div>
+                </div>
+                <div class="tech-card" data-year="1940-1950">
+                    <div class="tech-icon"><i class="fas fa-microchip"></i></div>
+                    <div class="tech-year">1940-1950</div>
+                    <div class="tech-name">Электронные лампы и транзисторы</div>
+                    <div class="tech-desc">Разработка электронных компьютеров и изобретение транзистора.</div>
+                </div>
+                <div class="tech-card" data-year="1950-1960">
+                    <div class="tech-icon"><i class="fas fa-code"></i></div>
+                    <div class="tech-year">1950-1960</div>
+                    <div class="tech-name">Языки программирования</div>
+                    <div class="tech-desc">Создание первых языков программирования высокого уровня.</div>
+                </div>
+                <div class="tech-card" data-year="1960-1970">
+                    <div class="tech-icon"><i class="fas fa-network-wired"></i></div>
+                    <div class="tech-year">1960-1970</div>
+                    <div class="tech-name">Компьютерные сети</div>
+                    <div class="tech-desc">Развитие сетевых технологий и создание ARPANET.</div>
+                </div>
+                <div class="tech-card" data-year="1970-1980">
+                    <div class="tech-icon"><i class="fas fa-desktop"></i></div>
+                    <div class="tech-year">1970-1980</div>
+                    <div class="tech-name">Персональные компьютеры</div>
+                    <div class="tech-desc">Появление компьютеров для домашнего использования.</div>
+                </div>
+                <div class="tech-card" data-year="1980-1990">
+                    <div class="tech-icon"><i class="fas fa-window-restore"></i></div>
+                    <div class="tech-year">1980-1990</div>
+                    <div class="tech-name">Графические интерфейсы</div>
+                    <div class="tech-desc">Разработка удобных интерфейсов для обычных пользователей.</div>
+                </div>
+                <div class="tech-card" data-year="1990-2000">
+                    <div class="tech-icon"><i class="fas fa-globe"></i></div>
+                    <div class="tech-year">1990-2000</div>
+                    <div class="tech-name">Всемирная паутина</div>
+                    <div class="tech-desc">Интернет становится глобальным явлением.</div>
+                </div>
+                <div class="tech-card" data-year="2000-2010">
+                    <div class="tech-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <div class="tech-year">2000-2010</div>
+                    <div class="tech-name">Мобильные технологии</div>
+                    <div class="tech-desc">Смартфоны и социальные сети меняют образ жизни.</div>
+                </div>
+                <div class="tech-card" data-year="2010-2020">
+                    <div class="tech-icon"><i class="fas fa-brain"></i></div>
+                    <div class="tech-year">2010-2020</div>
+                    <div class="tech-name">Искусственный интеллект</div>
+                    <div class="tech-desc">Нейросети и машинное обучение становятся mainstream.</div>
+                </div>
+                <div class="tech-card" data-year="2020-2025">
+                    <div class="tech-icon"><i class="fas fa-robot"></i></div>
+                    <div class="tech-year">2020-2025</div>
+                    <div class="tech-name">Квантовые вычисления</div>
+                    <div class="tech-desc">Развитие квантовых компьютеров и метавселенных.</div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>PIERCE X JARVIS TECHNOLOGY ARCHIVE © 2025 | Все права на технологии принадлежат их создателям</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>87051336801</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>rajn49855@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-telegram"></i>
+                    <span>@PierceXSonnyHayes</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Модальное окно входа -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeLoginModal">&times;</button>
+            <h2 class="modal-title">ВХОД В СИСТЕМУ</h2>
+            <p>Для доступа к полному архиву технологий требуется авторизация</p>
+            
+            <div class="login-options">
+                <a href="https://accounts.google.com/o/oauth2/auth" class="login-btn google-btn">
+                    <i class="fab fa-google"></i>
+                    <span>Войти через Google</span>
+                </a>
+                <a href="https://oauth.vk.com/authorize" class="login-btn vk-btn">
+                    <i class="fab fa-vk"></i>
+                    <span>Войти через VK</span>
+                </a>
+                <a href="https://www.facebook.com/v3.2/dialog/oauth" class="login-btn fb-btn">
+                    <i class="fab fa-facebook"></i>
+                    <span>Войти через Facebook</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Модальное окно нейросети -->
+    <div class="ai-modal" id="aiModal">
+        <div class="ai-content">
+            <div class="ai-header">
+                <h2 class="ai-title">J.A.R.V.I.S. - Искусственный интеллект</h2>
+                <div class="ai-controls">
+                    <button class="ai-control-btn" id="clearChat">
+                        <i class="fas fa-trash"></i> Очистить
+                    </button>
+                    <button class="ai-control-btn" id="exportChat">
+                        <i class="fas fa-download"></i> Экспорт
+                    </button>
+                    <button class="ai-control-btn" id="changeMode">
+                        <i class="fas fa-robot"></i> Режим
+                    </button>
+                    <button class="ai-control-btn" id="toggleVoice">
+                        <i class="fas fa-volume-up"></i> Голос
+                    </button>
+                </div>
+                <button class="close-modal" id="closeAiModal">&times;</button>
+            </div>
+            
+            <div class="ai-chat" id="aiChat">
+                <div class="message ai-message">
+                    <p>Добро пожаловать в систему J.A.R.V.I.S. Я ваш помощник в исследовании технологического архива. Чем могу помочь?</p>
+                </div>
+            </div>
+            
+            <div class="ai-features">
+                <button class="ai-feature-btn" data-query="Расскажи о развитии компьютеров">
+                    <i class="fas fa-laptop"></i> История компьютеров
+                </button>
+                <button class="ai-feature-btn" data-query="Какие технологии появились в 1980-х?">
+                    <i class="fas fa-microchip"></i> Технологии 80-х
+                </button>
+                <button class="ai-feature-btn" data-query="Объясни что такое искусственный интеллект">
+                    <i class="fas fa-brain"></i> Об ИИ
+                </button>
+                <button class="ai-feature-btn" data-query="Какие технологии будут в будущем?">
+                    <i class="fas fa-rocket"></i> Будущие технологии
+                </button>
+            </div>
+            
+            <div class="ai-input-container">
+                <input type="text" class="ai-input" id="aiInput" placeholder="Задайте вопрос о технологиях...">
+                <button class="ai-send" id="aiSend">Отправить</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Модальное окно книжки -->
+    <div class="book-modal" id="bookModal">
+        <div class="book-content">
+            <div class="book-header">
+                <button class="book-nav-btn" id="bookPrev"><i class="fas fa-chevron-left"></i> Назад</button>
+                <h2 class="book-title" id="bookModalTitle">1930-1940 ГОДЫ</h2>
+                <button class="book-nav-btn" id="bookNext">Вперед <i class="fas fa-chevron-right"></i></button>
+            </div>
+            
+            <div class="book-body" id="bookBody">
+                <!-- Контент будет загружен динамически -->
+            </div>
+            
+            <div class="book-footer">
+                <div class="book-pages" id="bookPages">Страница 1 из 3</div>
+                <button class="close-modal" id="closeBookModal">Закрыть</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Элементы DOM
+        const loginBtn = document.getElementById('loginBtn');
+        const closeLoginModal = document.getElementById('closeLoginModal');
+        const loginModal = document.getElementById('loginModal');
+        
+        const reactorBtn = document.getElementById('reactorBtn');
+        const closeAiModal = document.getElementById('closeAiModal');
+        const aiModal = document.getElementById('aiModal');
+        const aiChat = document.getElementById('aiChat');
+        const aiInput = document.getElementById('aiInput');
+        const aiSend = document.getElementById('aiSend');
+        const clearChat = document.getElementById('clearChat');
+        const exportChat = document.getElementById('exportChat');
+        const changeMode = document.getElementById('changeMode');
+        const toggleVoice = document.getElementById('toggleVoice');
+        const aiFeatures = document.querySelectorAll('.ai-feature-btn');
+        
+        const bookModal = document.getElementById('bookModal');
+        const closeBookModal = document.getElementById('closeBookModal');
+        const bookModalTitle = document.getElementById('bookModalTitle');
+        const bookBody = document.getElementById('bookBody');
+        const bookPrev = document.getElementById('bookPrev');
+        const bookNext = document.getElementById('bookNext');
+        const bookPages = document.getElementById('bookPages');
+        
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const dataStream = document.getElementById('dataStream');
+        const voiceBtn = document.getElementById('voiceBtn');
+        const voiceIndicator = document.getElementById('voiceIndicator');
+        
+        // Элементы для музыки
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        const musicIcon = musicBtn.querySelector('i');
+        
+        // Переменные для управления книгой
+        let currentYear = '';
+        let currentPage = 0;
+        let bookData = {};
+        
+        // Переменные для AI
+        let aiMode = 'assistant'; // assistant, expert, creative
+        let voiceEnabled = false;
+        let recognition = null;
+        let synthesis = null;
+        
+        // Создание потоков данных для фона
+        function createDataStreams() {
+            for (let i = 0; i < 20; i++) {
+                const streamLine = document.createElement('div');
+                streamLine.className = 'stream-line';
+                streamLine.style.left = `${Math.random() * 100}%`;
+                streamLine.style.animationDelay = `${Math.random() * 8}s`;
+                dataStream.appendChild(streamLine);
+            }
+        }
+        
+        createDataStreams();
+        
+        // Инициализация Web Speech API
+        function initSpeechRecognition() {
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                recognition = new SpeechRecognition();
+                recognition.continuous = false;
+                recognition.interimResults = false;
+                recognition.lang = 'ru-RU';
+                
+                recognition.onstart = function() {
+                    voiceIndicator.classList.add('active');
+                    voiceBtn.classList.add('listening');
+                };
+                
+                recognition.onresult = function(event) {
+                    const transcript = event.results[0][0].transcript;
+                    aiInput.value = transcript;
+                    sendMessage();
+                };
+                
+                recognition.onerror = function(event) {
+                    console.error('Speech recognition error', event.error);
+                    voiceIndicator.classList.remove('active');
+                    voiceBtn.classList.remove('listening');
+                };
+                
+                recognition.onend = function() {
+                    voiceIndicator.classList.remove('active');
+                    voiceBtn.classList.remove('listening');
+                };
+            } else {
+                console.warn('Speech recognition not supported');
+                voiceBtn.disabled = true;
+                voiceBtn.innerHTML = '<i class="fas fa-microphone-slash"></i><span>Голос не поддерживается</span>';
+            }
+            
+            // Инициализация синтеза речи
+            if ('speechSynthesis' in window) {
+                synthesis = window.speechSynthesis;
+            } else {
+                console.warn('Speech synthesis not supported');
+                toggleVoice.disabled = true;
+            }
+        }
+        
+        // Функция озвучивания текста
+        function speakText(text) {
+            if (!voiceEnabled || !synthesis) return;
+            
+            // Останавливаем предыдущее воспроизведение
+            synthesis.cancel();
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'ru-RU';
+            utterance.rate = 0.9; // Немного медленнее для эффекта JARVIS
+            utterance.pitch = 0.8; // Немного ниже тон
+            
+            utterance.onstart = function() {
+                console.log('JARVIS говорит...');
+            };
+            
+            utterance.onend = function() {
+                console.log('JARVIS закончил говорить');
+            };
+            
+            synthesis.speak(utterance);
+        }
+        
+        // Управление музыкой
+        let isMusicPlaying = false;
+        
+        musicBtn.addEventListener('click', () => {
+            if (isMusicPlaying) {
+                backgroundMusic.pause();
+                musicIcon.className = 'fas fa-volume-mute';
+                musicBtn.classList.remove('active');
+            } else {
+                backgroundMusic.volume = 0.1; // Очень тихая музыка
+                backgroundMusic.play().catch(e => {
+                    console.log("Автовоспроизведение заблокировано. Нажмите на кнопку музыки для включения.");
+                });
+                musicIcon.className = 'fas fa-volume-up';
+                musicBtn.classList.add('active');
+            }
+            isMusicPlaying = !isMusicPlaying;
+        });
+        
+        // Управление голосовым вводом
+        voiceBtn.addEventListener('click', () => {
+            if (recognition) {
+                try {
+                    recognition.start();
+                } catch (error) {
+                    console.error('Speech recognition start error:', error);
+                }
+            }
+        });
+        
+        // Переключение голосового вывода
+        toggleVoice.addEventListener('click', () => {
+            voiceEnabled = !voiceEnabled;
+            if (voiceEnabled) {
+                toggleVoice.innerHTML = '<i class="fas fa-volume-up"></i> Голос вкл';
+                toggleVoice.style.background = 'rgba(0, 243, 255, 0.2)';
+                toggleVoice.style.borderColor = 'var(--neon-blue)';
+                // Озвучиваем текущее состояние
+                speakText('Голосовой вывод активирован');
+            } else {
+                toggleVoice.innerHTML = '<i class="fas fa-volume-mute"></i> Голос выкл';
+                toggleVoice.style.background = '';
+                toggleVoice.style.borderColor = '';
+                synthesis.cancel();
+            }
+        });
+        
+        // Открытие модального окна входа
+        loginBtn.addEventListener('click', () => {
+            loginModal.style.display = 'flex';
+        });
+        
+        // Закрытие модального окна входа
+        closeLoginModal.addEventListener('click', () => {
+            loginModal.style.display = 'none';
+        });
+        
+        // Закрытие модального окна при клике вне его
+        window.addEventListener('click', (e) => {
+            if (e.target === loginModal) {
+                loginModal.style.display = 'none';
+            }
+            if (e.target === aiModal) {
+                aiModal.style.display = 'none';
+            }
+            if (e.target === bookModal) {
+                bookModal.style.display = 'none';
+            }
+        });
+        
+        // Активация реактора (открытие нейросети)
+        reactorBtn.addEventListener('click', () => {
+            aiModal.style.display = 'flex';
+        });
+        
+        // Закрытие модального окна нейросети
+        closeAiModal.addEventListener('click', () => {
+            aiModal.style.display = 'none';
+        });
+        
+        // Закрытие модального окна книжки
+        closeBookModal.addEventListener('click', () => {
+            bookModal.style.display = 'none';
+        });
+        
+        // Навигация по книге
+        bookPrev.addEventListener('click', () => {
+            if (currentPage > 0) {
+                currentPage--;
+                renderBookPage();
+            }
+        });
+        
+        bookNext.addEventListener('click', () => {
+            if (currentPage < bookData.pages.length - 1) {
+                currentPage++;
+                renderBookPage();
+            }
+        });
+        
+        // Обработка кликов по карточкам с годами
+        document.querySelectorAll('.tech-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const year = card.getAttribute('data-year');
+                currentYear = year;
+                currentPage = 0;
+                loadBookData(year);
+                bookModal.style.display = 'flex';
+            });
+        });
+        
+        // Обработка кнопок категорий
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const category = btn.getAttribute('data-category');
+                showCategoryTechnologies(category);
+            });
+        });
+        
+        // Функции AI
+        clearChat.addEventListener('click', () => {
+            aiChat.innerHTML = '';
+            addAIMessage('Чат очищен. Чем могу помочь?');
+        });
+        
+        exportChat.addEventListener('click', () => {
+            const chatText = Array.from(aiChat.children)
+                .map(msg => {
+                    const isUser = msg.classList.contains('user-message');
+                    return `${isUser ? 'Вы' : 'J.A.R.V.I.S.'}: ${msg.textContent}`;
+                })
+                .join('\n\n');
+            
+            const blob = new Blob([chatText], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `JARVIS_chat_${new Date().toISOString().slice(0, 10)}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            addAIMessage('Чат экспортирован в текстовый файл.');
+        });
+        
+        changeMode.addEventListener('click', () => {
+            const modes = [
+                { name: 'assistant', label: 'Ассистент', icon: 'fas fa-robot' },
+                { name: 'expert', label: 'Эксперт', icon: 'fas fa-user-tie' },
+                { name: 'creative', label: 'Креативный', icon: 'fas fa-palette' }
+            ];
+            
+            const currentIndex = modes.findIndex(mode => mode.name === aiMode);
+            const nextIndex = (currentIndex + 1) % modes.length;
+            aiMode = modes[nextIndex].name;
+            
+            changeMode.innerHTML = `<i class="${modes[nextIndex].icon}"></i> ${modes[nextIndex].label}`;
+            addAIMessage(`Режим изменен на "${modes[nextIndex].label}".`);
+        });
+        
+        // Обработка быстрых вопросов
+        aiFeatures.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const query = btn.getAttribute('data-query');
+                aiInput.value = query;
+                sendMessage();
+            });
+        });
+        
+        // Загрузка данных для книги
+        function loadBookData(year) {
+            bookModalTitle.textContent = `${year} ГОДЫ`;
+            
+            // В реальном приложении здесь был бы запрос к API Википедии
+            // Для демонстрации используем заранее подготовленные данные
+            bookData = yearBookData[year] || {
+                title: `${year} годы`,
+                pages: [
+                    {
+                        title: "Информация временно недоступна",
+                        content: `<p>Данные для этого периода временно недоступны. Мы работаем над пополнением архива.</p>`
+                    }
+                ]
+            };
+            
+            renderBookPage();
+        }
+        
+        // Отрисовка страницы книги
+        function renderBookPage() {
+            bookBody.innerHTML = '';
+            
+            if (bookData.pages && bookData.pages[currentPage]) {
+                const page = bookData.pages[currentPage];
+                const pageElement = document.createElement('div');
+                pageElement.className = 'book-page active';
+                pageElement.innerHTML = `
+                    <h2>${page.title}</h2>
+                    ${page.content}
+                `;
+                bookBody.appendChild(pageElement);
+            }
+            
+            // Обновление навигации
+            bookPages.textContent = `Страница ${currentPage + 1} из ${bookData.pages.length}`;
+            bookPrev.disabled = currentPage === 0;
+            bookNext.disabled = currentPage === bookData.pages.length - 1;
+        }
+        
+        // Показать технологии по категории
+        function showCategoryTechnologies(category) {
+            const categoryData = {
+                computing: {
+                    title: "Вычислительная техника",
+                    technologies: [
+                        "Механические калькуляторы (1642)",
+                        "Электронные лампы (1904)",
+                        "Транзисторы (1947)",
+                        "Интегральные схемы (1958)",
+                        "Микропроцессоры (1971)",
+                        "Персональные компьютеры (1975)",
+                        "Ноутбуки (1981)",
+                        "Смартфоны (1992)",
+                        "Планшеты (2010)",
+                        "Квантовые компьютеры (2019)"
+                    ]
+                },
+                networks: {
+                    title: "Сети и коммуникации",
+                    technologies: [
+                        "Телеграф (1837)",
+                        "Телефон (1876)",
+                        "Радио (1895)",
+                        "Телевидение (1927)",
+                        "ARPANET (1969)",
+                        "Ethernet (1973)",
+                        "TCP/IP (1974)",
+                        "World Wide Web (1989)",
+                        "Wi-Fi (1997)",
+                        "5G (2019)"
+                    ]
+                },
+                ai: {
+                    title: "Искусственный интеллект",
+                    technologies: [
+                        "Логические теоремы (1956)",
+                        "Перцептрон (1958)",
+                        "Экспертные системы (1965)",
+                        "Обратное распространение (1986)",
+                        "Глубокое обучение (2006)",
+                        "AlexNet (2012)",
+                        "AlphaGo (2016)",
+                        "GPT-3 (2020)",
+                        "DALL-E (2021)",
+                        "ChatGPT (2022)"
+                    ]
+                },
+                energy: {
+                    title: "Энергетика",
+                    technologies: [
+                        "Паровой двигатель (1712)",
+                        "Электрическая батарея (1800)",
+                        "Генератор (1831)",
+                        "Лампа накаливания (1879)",
+                        "Атомная энергия (1951)",
+                        "Солнечные панели (1954)",
+                        "Ветряные турбины (1980)",
+                        "Гибридные автомобили (1997)",
+                        "Умные сети (2000)",
+                        "Термоядерный синтез (2022)"
+                    ]
+                }
+            };
+            
+            const data = categoryData[category];
+            if (!data) return;
+            
+            // Создаем временное модальное окно для показа технологий
+            const techModal = document.createElement('div');
+            techModal.className = 'modal';
+            techModal.style.display = 'flex';
+            techModal.innerHTML = `
+                <div class="modal-content">
+                    <button class="close-modal" id="closeTechModal">&times;</button>
+                    <h2 class="modal-title">${data.title}</h2>
+                    <div style="max-height: 400px; overflow-y: auto; margin-top: 20px;">
+                        <ul style="list-style-type: none; padding: 0;">
+                            ${data.technologies.map(tech => `<li style="padding: 10px; border-bottom: 1px solid rgba(255,0,60,0.2);">${tech}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(techModal);
+            
+            const closeTechModal = document.getElementById('closeTechModal');
+            closeTechModal.addEventListener('click', () => {
+                document.body.removeChild(techModal);
+            });
+            
+            techModal.addEventListener('click', (e) => {
+                if (e.target === techModal) {
+                    document.body.removeChild(techModal);
+                }
+            });
+        }
+        
+        // Данные для книг по годам (расширенная версия)
+        const yearBookData = {
+            "1930-1940": {
+                title: "1930-1940 годы",
+                pages: [
+                    {
+                        title: "Технологический прорыв 1930-х",
+                        content: `
+                            <h3>Основные технологические достижения</h3>
+                            <ul>
+                                <li><strong>1930</strong> - Первая демонстрация телевизионной передачи в цвете</li>
+                                <li><strong>1931</strong> - Изобретение электронного микроскопа</li>
+                                <li><strong>1935</strong> - Создание радара Робертом Уотсоном-Ваттом</li>
+                                <li><strong>1936</strong> - Конрад Цузе создает Z1, первый программируемый компьютер</li>
+                                <li><strong>1937</strong> - Алан Тьюринг публикует работу о вычислимых числах</li>
+                                <li><strong>1938</strong> - Честер Карлсон изобретает ксерографию</li>
+                                <li><strong>1939</strong> - Создан первый электронный компьютер Atanasoff-Berry</li>
+                                <li><strong>1940</strong> - Цузе завершает Z2, использующий релейные переключатели</li>
+                            </ul>
+                            
+                            <h3>Ключевые изобретения</h3>
+                            <ul>
+                                <li>Первые программируемые компьютеры</li>
+                                <li>Электромеханические вычислительные устройства</li>
+                                <li>Теоретические основы компьютерных наук</li>
+                                <li>Радиолокационные технологии</li>
+                                <li>Цветное телевидение</li>
+                            </ul>
+                        `
+                    }
+                ]
+            }
+        };
+        
+        // Добавление сообщения от AI
+        function addAIMessage(text) {
+            const aiMessage = document.createElement('div');
+            aiMessage.className = 'message ai-message';
+            aiMessage.innerHTML = `<p>${text}</p>`;
+            aiChat.appendChild(aiMessage);
+            aiChat.scrollTop = aiChat.scrollHeight;
+            
+            // Озвучиваем ответ, если включен голосовой вывод
+            if (voiceEnabled) {
+                speakText(text);
+            }
+        }
+        
+        // Добавление сообщения от пользователя
+        function addUserMessage(text) {
+            const userMessage = document.createElement('div');
+            userMessage.className = 'message user-message';
+            userMessage.innerHTML = `<p>${text}</p>`;
+            aiChat.appendChild(userMessage);
+            aiChat.scrollTop = aiChat.scrollHeight;
+        }
+        
+        async function sendMessage() {
+            const message = aiInput.value.trim();
+            if (message === '') return;
+            
+            // Добавление сообщения пользователя
+            addUserMessage(message);
+            
+            // Очистка поля ввода
+            aiInput.value = '';
+            
+            // Добавление индикатора загрузки
+            const loadingMessage = document.createElement('div');
+            loadingMessage.className = 'message ai-message';
+            loadingMessage.innerHTML = '<p><span class="loading"></span> J.A.R.V.I.S. обрабатывает запрос...</p>';
+            aiChat.appendChild(loadingMessage);
+            aiChat.scrollTop = aiChat.scrollHeight;
+            
+            try {
+                // В реальном приложении здесь был бы запрос к API нейросети
+                // Для демонстрации используем имитацию ответа
+                setTimeout(() => {
+                    // Удаление индикатора загрузки
+                    aiChat.removeChild(loadingMessage);
+                    
+                    // Генерация ответа на основе ключевых слов и режима
+                    let response = generateAIResponse(message, aiMode);
+                    
+                    // Добавление ответа от нейросети
+                    addAIMessage(response);
+                }, 1500);
+                
+            } catch (error) {
+                console.error('Ошибка при обращении к API:', error);
+                
+                // Удаление индикатора загрузки
+                aiChat.removeChild(loadingMessage);
+                
+                // Добавление сообщения об ошибке
+                addAIMessage('Извините, в настоящее время я испытываю технические трудности. Пожалуйста, попробуйте позже или задайте другой вопрос о технологиях.');
+            }
+        }
+        
+        // Генерация ответа AI на основе ключевых слов и режима
+        function generateAIResponse(message, mode) {
+            const lowerMessage = message.toLowerCase();
+            
+            // Базовые ответы
+            let response = "";
+            
+            if (lowerMessage.includes('привет') || lowerMessage.includes('hello')) {
+                response = "Приветствую! Я J.A.R.V.I.S., ваш помощник в исследовании технологического архива. Чем могу помочь?";
+            } else if (lowerMessage.includes('нейросеть') || lowerMessage.includes('ии') || lowerMessage.includes('ai')) {
+                response = "Нейросети - это вычислительные системы, имитирующие работу человеческого мозга. Они стали ключевой технологией в развитии искусственного интеллекта за последнее десятилетие. Современные нейросети способны решать сложные задачи, такие как распознавание образов, обработка естественного языка и генерация контента.";
+            } else if (lowerMessage.includes('технология') || lowerMessage.includes('технологии')) {
+                response = "Архив содержит информацию о технологиях за последние 90 лет. Вы можете найти данные о конкретной технологии, указав ее название или временной период. Например, я могу рассказать о развитии компьютеров, интернета, мобильных технологий или искусственного интеллекта.";
+            } else if (lowerMessage.includes('транзистор')) {
+                response = "Транзистор был изобретен в 1947 году в Bell Labs. Это фундаментальный компонент современной электроники, заменивший вакуумные лампы и позволивший создать компактные и эффективные устройства. Развитие транзисторных технологий привело к созданию микропроцессоров и сделало возможной цифровую революцию.";
+            } else if (lowerMessage.includes('интернет')) {
+                response = "Интернет начал развиваться с создания ARPANET в 1969 году. Всемирная паутина (WWW) была изобретена Тимом Бернерс-Ли в 1989 году, что сделало интернет доступным для широкой публики. Сегодня интернет объединяет миллиарды устройств по всему миру и является основой цифровой экономики.";
+            } else if (lowerMessage.includes('компьютер') || lowerMessage.includes('computer')) {
+                response = "История компьютеров начинается с механических вычислительных устройств, таких как разностная машина Чарльза Бэббиджа. В XX веке развитие шло от электромеханических систем к электронным лампам, затем транзисторам и интегральным схемам. Современные компьютеры основаны на микропроцессорах и способны выполнять триллионы операций в секунду.";
+            } else if (lowerMessage.includes('квантовый') || lowerMessage.includes('quantum')) {
+                response = "Квантовые вычисления - это перспективная технология, использующая квантовомеханические явления для обработки информации. Квантовые компьютеры потенциально могут решать задачи, недоступные классическим компьютерам, такие как моделирование молекул и оптимизация сложных систем. Ведущие технологические компании активно работают над созданием практических квантовых компьютеров.";
+            } else if (lowerMessage.includes('история') && lowerMessage.includes('компьютер')) {
+                response = "История компьютеров насчитывает несколько этапов: механические устройства (1642-1940), электронные лампы (1940-1955), транзисторы (1955-1965), интегральные схемы (1965-1975), микропроцессоры (1975-настоящее время). Каждый этап характеризовался увеличением производительности и уменьшением размеров устройств.";
+            } else if (lowerMessage.includes('1980')) {
+                response = "1980-е годы стали временем революции персональных компьютеров. В 1981 году IBM представила IBM PC, который установил стандарт для последующих компьютеров. В 1984 году Apple выпустила Macintosh с графическим интерфейсом. Также в этом десятилетии появились первые мобильные телефоны и началось развитие интернета.";
+            } else {
+                response = "Я специализируюсь на истории технологий и могу рассказать о развитии вычислительной техники, интернета, искусственного интеллекта и других технологических направлений. Уточните, пожалуйста, о какой технологии или периоде вас интересует информация.";
+            }
+            
+            // Модификация ответа в зависимости от режима
+            if (mode === 'expert') {
+                response = "С технической точки зрения: " + response + " Если вам нужны более детальные технические спецификации, я могу предоставить дополнительную информацию.";
+            } else if (mode === 'creative') {
+                response = "✨ " + response + " ✨\n\nИнтересно представить, как эти технологии будут развиваться в будущем! Возможно, через 10 лет мы будем использовать технологии, о которых сегодня можем только мечтать.";
+            }
+            
+            return response;
+        }
+        
+        // Добавление эффекта частиц при наведении на реактор
+        reactorBtn.addEventListener('mouseenter', () => {
+            const particles = document.createElement('div');
+            particles.style.position = 'absolute';
+            particles.style.width = '100%';
+            particles.style.height = '100%';
+            particles.style.borderRadius = '50%';
+            particles.style.pointerEvents = 'none';
+            particles.style.background = 'radial-gradient(circle, transparent 30%, rgba(255,0,60,0.3) 70%)';
+            particles.style.animation = 'pulse 1s ease-out';
+            reactorBtn.appendChild(particles);
+            
+            setTimeout(() => {
+                reactorBtn.removeChild(particles);
+            }, 1000);
+        });
+        
+        // Инициализация при загрузке страницы
+        window.addEventListener('load', () => {
+            initSpeechRecognition();
+        });
+    </script>
+</body>
+</html>
